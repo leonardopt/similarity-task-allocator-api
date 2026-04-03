@@ -65,7 +65,6 @@ def download_table_data(table_name):
     try:
         # Fetch all data from the table
         data = supabase.table(table_name).select("*").execute().data
-        print(f'\n\n\n\n {data}')
         timestamp = datetime.now().strftime('%Y-%m-%d_%H-%M-%S')
         filename = f"experiment_designs_backup_{timestamp}.csv"
 

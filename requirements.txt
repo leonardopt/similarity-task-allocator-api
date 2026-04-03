@@ -2,7 +2,6 @@ annotated-types==0.6.0
 anyio==4.2.0
 certifi==2023.11.17
 deprecation==2.1.0
-datetime
 fastapi==0.109.0
 gotrue==2.1.0
 h11==0.14.0

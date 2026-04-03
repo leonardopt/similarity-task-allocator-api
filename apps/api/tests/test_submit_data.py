@@ -6,7 +6,7 @@ from datetime import datetime
 import pytz
 import random
 
-## Swtich to 0 if you want to test missing participant id 
+## Switch to 0 if you want to test missing participant id
 participant_id_provided = 0
 
 client = TestClient(app)

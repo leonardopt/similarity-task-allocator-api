@@ -108,4 +108,4 @@ def submit_participant_data(data: ParticipantData):
 
     except Exception as e:
         print("Error:", e)
-        return {"message": f"An error occurred while updating participant data: {e}"}
+        return {"message": "An error occurred while updating participant data."}

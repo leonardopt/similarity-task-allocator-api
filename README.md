@@ -2,6 +2,19 @@
 
 Backend API for running a naturalistic image-similarity study where each participant must receive a valid, non-conflicting design assignment.
 
+## Study Context
+
+This project belongs to a three-stage study pipeline:
+
+1. Stage 1: synthesis and model-based perceptual scaling of the stimulus set
+2. Stage 2: psychophysical validation via similarity judgements
+3. Stage 3: behavioral validation in a delayed match-to-sample task
+
+This repository is for Stage 2 infrastructure. It serves design allocation and participant submission handling used during psychophysical similarity-judgement data collection.
+
+> Pettini, L., Bogler, C., Doeller, C., & Haynes, J.-D. (2025). Synthesis and perceptual scaling of high-resolution naturalistic images using Stable Diffusion. *Behavior Research Methods, 58*(1), 24.
+> https://doi.org/10.3758/s13428-025-02889-8
+
 ## What The App Does
 
 The API manages the assignment lifecycle for experiment designs stored in Supabase.
@@ -20,42 +33,19 @@ The API manages the assignment lifecycle for experiment designs stored in Supaba
 
 This repository is organized with a clear app-first structure to separate runtime API code, tests, and operational scripts.
 
-## Folder Structure
 
-```text
-.
-|-- apps/
-|   `-- api/
-|       |-- src/
-|       |   |-- __init__.py
-|       |   `-- main.py
-|       `-- tests/
-|           |-- __init__.py
-|           |-- test_database_interaction.py
-|           |-- test_main.py
-|           |-- test_main_select.py
-|           `-- test_submit_data.py
-|-- scripts/
-|   |-- changeavailability.py
-|   |-- reset_empty_rows.py
-|   |-- resettable.py
-|   `-- updatetable.py
-|-- downloaded_tables/
-|-- main.py
-|-- requirements.txt
-`-- vercel.json
+## Quick Start
+
+```bash
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+uvicorn apps.api.src.main:app --reload
 ```
 
-## Notes
+Create `.env` from `.env.example` and set:
 
-- `apps/api/src/main.py` is the primary FastAPI entrypoint.
-- `main.py` at the repository root is a compatibility shim that re-exports `app`.
-- `scripts/` contains administrative data-maintenance utilities.
-- Deployment uses `vercel.json` and points to `apps/api/src/main.py`.
-
-## Development Config
-
-- `pytest.ini` configures test discovery under `apps/api/tests`.
-- `.editorconfig` defines consistent whitespace/newline formatting across editors.
-- Root `requirements.txt` remains the source of truth for dependencies.
-- `apps/api/requirements.txt` references the root requirements for app-scoped workflows.
+```env
+SUPABASE_URL=
+SUPABASE_KEY=
+FRONTEND_ALLOWED_ORIGINS=http://localhost:3000,http://localhost:3001
