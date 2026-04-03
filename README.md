@@ -8,7 +8,7 @@ This project belongs to a three-stage study pipeline:
 
 1. Stage 1: synthesis and model-based perceptual scaling of the stimulus set
 2. Stage 2: psychophysical validation via similarity judgements
-3. Stage 3: behavioral validation in a delayed match-to-sample task
+3. Stage 3: behavioral validation in a memory task
 
 This repository is for Stage 2 infrastructure. It serves design allocation and participant submission handling used during psychophysical similarity-judgement data collection.
 
